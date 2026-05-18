@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Slut VPN | Бесплатный доступ</title>
+    <meta name="description" content="Slut VPN Free — беcплатный вход в сеть с обходом блокировок. REALITY, маскировка под белые списки. Подписка для Happ/Incy.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000000;
+            font-family: 'Inter', sans-serif;
+            color: #e5e5e5;
+            overflow-x: hidden;
+        }
+
+        /* Чёрно-белый фон с тонким узором */
+        .bg-dark {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 10%, #121212, #000000);
+            z-index: -2;
+        }
+
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIj48ZmlsdGVyIGlkPSJmIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjgiLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWx0ZXI9InVybCgjZikgb3BhY2l0eT0iMC4wMzUiLz48L3N2Zz4=');
+            background-repeat: repeat;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.8rem 1.8rem 3rem;
+            position: relative;
+        }
+
+        /* Шапка без ссылки на бота */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding-bottom: 1.2rem;
+            border-bottom: 1px solid #2c2c2c;
+            margin-bottom: 2rem;
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-icon {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(145deg, #ffffff, #aaaaaa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .logo-text {
+            font-size: 1.7rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            color: #fff;
+        }
+        .header-links a {
+            color: #ccc;
+            text-decoration: none;
+            margin-left: 2rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .header-links a:hover { color: white; }
+
+        .hero {
+            text-align: center;
+            padding: 2rem 0 2rem;
+        }
+        .free-badge {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(4px);
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid #3a3a3a;
+            display: inline-block;
+            margin-bottom: 1.8rem;
+        }
+        h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            line-height: 1.15;
+            color: white;
+            letter-spacing: -1px;
+        }
+        .subhead {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 1.2rem auto 0;
+            color: #adadad;
+        }
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 2rem 0 1rem;
+        }
+        .btn-light {
+            background: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: black;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-light:hover {
+            background: #eaeaea;
+            transform: translateY(-2px);
+        }
+        .btn-dark {
+            background: transparent;
+            border: 1px solid #5a5a5a;
+            padding: 0.8rem 2rem;
+            border-radius: 60px;
+            font-weight: 600;
+            color: #f0f0f0;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-dark:hover {
+            border-color: #fff;
+            background: rgba(255,255,255,0.05);
+        }
+
+        /* Карточки преимуществ */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 1.8rem;
+            margin: 3rem 0;
+        }
+        .card {
+            background: #0c0c0c;
+            border: 1px solid #2a2a2a;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            transition: 0.2s;
+        }
+        .card:hover {
+            border-color: #5c5c5c;
+            background: #111111;
+        }
+        .card i {
+            font-size: 2rem;
+            color: #e0e0e0;
+            margin-bottom: 1rem;
+        }
+        .card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 0.5rem;
+        }
+        .card p {
+            color: #9f9f9f;
+            line-height: 1.4;
+            font-size: 0.9rem;
+        }
+
+        /* Блок бесплатной подписки */
+        .free-sub-box {
+            background: #0a0a0a;
+            border: 1px solid #2e2e2e;
+            border-radius: 2rem;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            margin: 2rem 0 2rem;
+        }
+        .sub-url {
+            background: #141414;
+            font-family: monospace;
+            padding: 0.7rem 1.2rem;
+            border-radius: 48px;
+            display: inline-block;
+            margin: 1rem 0;
+            font-size: 0.85rem;
+            border: 1px solid #3a3a3a;
+            word-break: break-all;
+            max-width: 95%;
+        }
+        .badge-note {
+            font-size: 0.7rem;
+            margin-top: 1rem;
+            color: #888;
+        }
+        footer {
+            margin-top: 3rem;
+            border-top: 1px solid #202020;
+            padding-top: 2rem;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #6c6c6c;
+        }
+        footer a {
+            color: #b0b0b0;
+            text-decoration: none;
+        }
+        @media (max-width: 680px) {
+            .container { padding: 1.2rem; }
+            h1 { font-size: 2.4rem; }
+            .logo-text { font-size: 1.3rem; }
+            .header-links a { margin-left: 1.2rem; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="bg-dark"></div>
+<div class="noise-overlay"></div>
+
+<div class="container">
+    <header>
+        <div class="logo-area">
+            <span class="logo-icon">⚡</span>
+            <span class="logo-text">SLUT VPN</span>
+        </div>
+        <div class="header-links">
+            <a href="#">бесплатно</a>
+            <a href="https://vpnslut.duckdns.org">платный тариф</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="free-badge">🔓 free tier · обход белых списков</div>
+        <h1>Slut VPN Free<br>доступ для всех</h1>
+        <p class="subhead">Сервер с REALITY, маскировка под max.ru / yandex.ru. Работает там, где другие падают.</p>
+        <div class="btn-group">
+            <button class="btn-light" id="copyFreeSubBtn"><i class="far fa-copy"></i> Копировать подписку</button>
+            <button class="btn-dark" id="importHappBtn"><i class="fas fa-mobile-alt"></i> Импорт в Happ</button>
+        </div>
+    </section>
+
+    <div class="features-grid">
+        <div class="card">
+            <i class="fas fa-mask"></i>
+            <h3>Белые списки не помеха</h3>
+            <p>Трафик выглядит как обычный визит на max.ru / vk.com. DPI не блокирует.</p>
+        </div>
+        <div class="card">
+            <i class="fas fa-bolt"></i>
+            <h3>Стабильный VLESS+REALITY</h3>
+            <p>Высокая скорость, низкая задержка. Проверенный протокол для обхода.</p>
+        </div>
+        <div class="card">
+            <i class="fas fa-wifi"></i>
+            <h3>Для Happ / Incy / NekoBox</h3>
+            <p>Подписка одной кнопкой: скопировал, вставил, подключился.</p>
+        </div>
+    </div>
+
+    <!-- Блок с бесплатной подпиской (ссылка JSON или TXT) -->
+    <div class="free-sub-box">
+        <i class="fas fa-gift" style="font-size: 2rem; opacity: 0.8;"></i>
+        <h3 style="margin: 0.8rem 0;">🎁 Бесплатная подписка</h3>
+        <p>Конфиг с обходом DPI и белых списков. Работает без регистрации.</p>
+        <div class="sub-url" id="freeUrlDisplay">https://skezzx997-web.github.io/slutsfree/</div>
+        <div style="display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; margin-top: 0.5rem;">
+            <button class="btn-dark" id="copyUrlBtn"><i class="far fa-copy"></i> скопировать ссылку</button>
+            <button class="btn-dark" id="happDeepLinkBtn"><i class="fas fa-plus-circle"></i> открыть в Happ</button>
+        </div>
+        <div class="badge-note">Подписка содержит VLESS+REALITY с маскировкой. Импортируйте через Happ / Incy / V2rayNG.</div>
+    </div>
+
+    <footer>
+        <p>Slut VPN Free — независимый бесплатный узел. Платные тарифы с приоритетом и большим выбором серверов доступны на <a href="https://vpnslut.duckdns.org" target="_blank">vpnslut.duckdns.org</a></p>
+        <p style="margin-top: 6px;">⚡ Обход белых списков · REALITY · masquerade sni: max.ru / yandex.ru</p>
+    </footer>
+</div>
+
+<script>
+    // Бесплатный URL подписки (твой GitHub pages или другой хостинг)
+    const FREE_SUB_URL = "https://skezzx997-web.github.io/slutsfree/";
+    
+    // Основные кнопки
+    const copyFreeSubBtn = document.getElementById('copyFreeSubBtn');
+    const importHappBtn = document.getElementById('importHappBtn');
+    const copyUrlBtn = document.getElementById('copyUrlBtn');
+    const happDeepLinkBtn = document.getElementById('happDeepLinkBtn');
+    
+    // Функция копирования
+    function copyToClipboard(text, successMsg) {
+        navigator.clipboard.writeText(text).then(() => {
+            alert(successMsg || "✅ Ссылка скопирована. Импортируйте в приложение Happ/Incy.");
+        }).catch(() => {
+            alert("❌ Ошибка копирования, скопируйте ссылку вручную: " + text);
+        });
+    }
+    
+    // Кнопки копирования
+    if(copyFreeSubBtn) {
+        copyFreeSubBtn.addEventListener('click', () => copyToClipboard(FREE_SUB_URL, "✅ Бесплатная подписка скопирована!\nДобавьте ссылку в Happ или Incy."));
+    }
+    if(copyUrlBtn) {
+        copyUrlBtn.addEventListener('click', () => copyToClipboard(FREE_SUB_URL, "Ссылка на подписку скопирована."));
+    }
+    
+    // Happ deep link (happ://import?url=...)
+    function openInHapp() {
+        const encoded = encodeURIComponent(FREE_SUB_URL);
+        const happUrl = `happ://import?url=${encoded}`;
+        window.location.href = happUrl;
+        setTimeout(() => {
+            alert("Если Happ не открылся — установите приложение Happ (iOS/Android) и импортируйте ссылку вручную.");
+        }, 800);
+    }
+    
+    if(importHappBtn) importHappBtn.addEventListener('click', openInHapp);
+    if(happDeepLinkBtn) happDeepLinkBtn.addEventListener('click', openInHapp);
+    
+    // Дополнительная защита: на случай прямого открытия JSON — страница без бота, только free информация
+    console.log("Slut VPN Free — обход белых списков, реальность, sni max.ru");
+</script>
+</body>
+</html>
