@@ -1,346 +1,700 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Slut VPN | Бесплатный доступ</title>
-    <meta name="description" content="Slut VPN Free — беcплатный вход в сеть с обходом блокировок. REALITY, маскировка под белые списки. Подписка для Happ/Incy.">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SlutVPN — Бесплатный VPN</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-        body {
-            background: #000000;
-            font-family: 'Inter', sans-serif;
-            color: #e5e5e5;
-            overflow-x: hidden;
-        }
+  :root {
+    --bg: #000;
+    --bg2: #0a0a0a;
+    --bg3: #111;
+    --border: #222;
+    --border2: #333;
+    --text: #fff;
+    --text2: #aaa;
+    --text3: #555;
+    --accent: #fff;
+    --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
 
-        /* Чёрно-белый фон с тонким узором */
-        .bg-dark {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at 30% 10%, #121212, #000000);
-            z-index: -2;
-        }
+  html { scroll-behavior: smooth; }
 
-        .noise-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIj48ZmlsdGVyIGlkPSJmIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjgiLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWx0ZXI9InVybCgjZikgb3BhY2l0eT0iMC4wMzUiLz48L3N2Zz4=');
-            background-repeat: repeat;
-            pointer-events: none;
-            z-index: -1;
-            opacity: 0.6;
-        }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 1.8rem 1.8rem 3rem;
-            position: relative;
-        }
+  /* ── NOISE TEXTURE ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0; opacity: 0.5;
+  }
 
-        /* Шапка без ссылки на бота */
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            flex-wrap: wrap;
-            gap: 1rem;
-            padding-bottom: 1.2rem;
-            border-bottom: 1px solid #2c2c2c;
-            margin-bottom: 2rem;
-        }
-        .logo-area {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        .logo-icon {
-            font-size: 2rem;
-            font-weight: 800;
-            background: linear-gradient(145deg, #ffffff, #aaaaaa);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-        .logo-text {
-            font-size: 1.7rem;
-            font-weight: 700;
-            letter-spacing: -0.3px;
-            color: #fff;
-        }
-        .header-links a {
-            color: #ccc;
-            text-decoration: none;
-            margin-left: 2rem;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: 0.2s;
-        }
-        .header-links a:hover { color: white; }
+  /* ── SCROLL FADE-IN ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-left {
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right {
+    opacity: 0;
+    transform: translateX(50px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
 
-        .hero {
-            text-align: center;
-            padding: 2rem 0 2rem;
-        }
-        .free-badge {
-            background: rgba(255,255,255,0.05);
-            backdrop-filter: blur(4px);
-            padding: 0.3rem 1.2rem;
-            border-radius: 40px;
-            font-size: 0.8rem;
-            font-weight: 500;
-            border: 1px solid #3a3a3a;
-            display: inline-block;
-            margin-bottom: 1.8rem;
-        }
-        h1 {
-            font-size: 3.8rem;
-            font-weight: 800;
-            line-height: 1.15;
-            color: white;
-            letter-spacing: -1px;
-        }
-        .subhead {
-            font-size: 1.2rem;
-            max-width: 600px;
-            margin: 1.2rem auto 0;
-            color: #adadad;
-        }
-        .btn-group {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin: 2rem 0 1rem;
-        }
-        .btn-light {
-            background: white;
-            border: none;
-            padding: 0.8rem 2rem;
-            border-radius: 60px;
-            font-weight: 700;
-            font-size: 0.95rem;
-            color: black;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .btn-light:hover {
-            background: #eaeaea;
-            transform: translateY(-2px);
-        }
-        .btn-dark {
-            background: transparent;
-            border: 1px solid #5a5a5a;
-            padding: 0.8rem 2rem;
-            border-radius: 60px;
-            font-weight: 600;
-            color: #f0f0f0;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .btn-dark:hover {
-            border-color: #fff;
-            background: rgba(255,255,255,0.05);
-        }
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 48px;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.3s;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 18px; font-weight: 800; letter-spacing: -0.5px;
+    text-decoration: none; color: var(--text);
+  }
+  .diamond {
+    width: 36px; height: 36px;
+    background: var(--text);
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    animation: diamondSpin 8s linear infinite;
+  }
+  .diamond-inner {
+    width: 16px; height: 16px;
+    background: #000;
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  }
+  @keyframes diamondSpin {
+    0%   { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  .btn-nav {
+    padding: 8px 20px;
+    background: var(--text);
+    color: #000;
+    border: none; cursor: pointer;
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: opacity 0.2s;
+  }
+  .btn-nav:hover { opacity: 0.8; }
 
-        /* Карточки преимуществ */
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-            gap: 1.8rem;
-            margin: 3rem 0;
-        }
-        .card {
-            background: #0c0c0c;
-            border: 1px solid #2a2a2a;
-            border-radius: 1.5rem;
-            padding: 1.5rem;
-            transition: 0.2s;
-        }
-        .card:hover {
-            border-color: #5c5c5c;
-            background: #111111;
-        }
-        .card i {
-            font-size: 2rem;
-            color: #e0e0e0;
-            margin-bottom: 1rem;
-        }
-        .card h3 {
-            font-size: 1.35rem;
-            margin-bottom: 0.5rem;
-        }
-        .card p {
-            color: #9f9f9f;
-            line-height: 1.4;
-            font-size: 0.9rem;
-        }
+  /* ── HERO ── */
+  .hero {
+    position: relative; z-index: 1;
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 120px 24px 80px;
+    overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridMove 20s linear infinite;
+  }
+  @keyframes gridMove {
+    from { background-position: 0 0; }
+    to   { background-position: 0 60px; }
+  }
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%);
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+    animation: glowPulse 4s ease-in-out infinite;
+  }
+  @keyframes glowPulse {
+    0%, 100% { opacity: 0.6; transform: translate(-50%,-50%) scale(1); }
+    50%       { opacity: 1;   transform: translate(-50%,-50%) scale(1.1); }
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 16px;
+    border: 1px solid var(--border2);
+    background: var(--bg3);
+    font-size: 11px; font-weight: 600; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--text2);
+    margin-bottom: 32px;
+  }
+  .badge-dot {
+    width: 6px; height: 6px;
+    background: #fff;
+    border-radius: 50%;
+    animation: blink 1.5s ease-in-out infinite;
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.2; }
+  }
+  h1 {
+    font-size: clamp(48px, 8vw, 96px);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -3px;
+    margin-bottom: 24px;
+  }
+  h1 .outline {
+    -webkit-text-stroke: 1.5px rgba(255,255,255,0.6);
+    color: transparent;
+  }
+  .hero-sub {
+    font-size: 17px;
+    color: var(--text2);
+    max-width: 460px;
+    margin-bottom: 48px;
+  }
+  .hero-cta {
+    display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
+  }
+  .btn-primary {
+    padding: 14px 32px;
+    background: #fff; color: #000;
+    font-size: 14px; font-weight: 800;
+    letter-spacing: 0.5px;
+    border: none; cursor: pointer;
+    text-decoration: none;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.85; transform: scale(1.03); }
+  .btn-outline {
+    padding: 14px 32px;
+    background: transparent; color: #fff;
+    font-size: 14px; font-weight: 700;
+    letter-spacing: 0.5px;
+    border: 1px solid var(--border2); cursor: pointer;
+    text-decoration: none;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    transition: background 0.2s;
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.06); }
 
-        /* Блок бесплатной подписки */
-        .free-sub-box {
-            background: #0a0a0a;
-            border: 1px solid #2e2e2e;
-            border-radius: 2rem;
-            padding: 2rem 1.5rem;
-            text-align: center;
-            margin: 2rem 0 2rem;
-        }
-        .sub-url {
-            background: #141414;
-            font-family: monospace;
-            padding: 0.7rem 1.2rem;
-            border-radius: 48px;
-            display: inline-block;
-            margin: 1rem 0;
-            font-size: 0.85rem;
-            border: 1px solid #3a3a3a;
-            word-break: break-all;
-            max-width: 95%;
-        }
-        .badge-note {
-            font-size: 0.7rem;
-            margin-top: 1rem;
-            color: #888;
-        }
-        footer {
-            margin-top: 3rem;
-            border-top: 1px solid #202020;
-            padding-top: 2rem;
-            text-align: center;
-            font-size: 0.7rem;
-            color: #6c6c6c;
-        }
-        footer a {
-            color: #b0b0b0;
-            text-decoration: none;
-        }
-        @media (max-width: 680px) {
-            .container { padding: 1.2rem; }
-            h1 { font-size: 2.4rem; }
-            .logo-text { font-size: 1.3rem; }
-            .header-links a { margin-left: 1.2rem; font-size: 0.8rem; }
-        }
-    </style>
+  /* ── TICKER ── */
+  .ticker-wrap {
+    overflow: hidden;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--bg3);
+    padding: 14px 0;
+    position: relative; z-index: 1;
+  }
+  .ticker {
+    display: flex; gap: 0;
+    animation: tickerScroll 25s linear infinite;
+    white-space: nowrap;
+  }
+  .ticker span {
+    font-size: 11px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--text3);
+    padding: 0 40px;
+  }
+  .ticker span em { color: var(--text2); font-style: normal; }
+  @keyframes tickerScroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ── SECTION ── */
+  section { position: relative; z-index: 1; }
+  .section-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 100px 24px;
+  }
+  .section-label {
+    font-size: 10px; font-weight: 800; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--text3);
+    margin-bottom: 16px;
+  }
+  h2 {
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 900; line-height: 1;
+    letter-spacing: -2px;
+    margin-bottom: 16px;
+  }
+  h2 .outline {
+    -webkit-text-stroke: 1.5px rgba(255,255,255,0.4);
+    color: transparent;
+  }
+
+  /* ── PLANS ── */
+  .plans {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 60px;
+  }
+  .plan {
+    background: var(--bg);
+    padding: 48px;
+  }
+  .plan-label {
+    font-size: 10px; font-weight: 800; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--text3);
+    margin-bottom: 12px;
+  }
+  .plan-price {
+    font-size: 48px; font-weight: 900; letter-spacing: -2px;
+    margin-bottom: 6px; line-height: 1;
+  }
+  .plan-note {
+    font-size: 12px; color: var(--text3);
+    margin-bottom: 36px;
+  }
+  .plan-features { list-style: none; margin-bottom: 40px; }
+  .plan-features li {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 14px; color: var(--text2);
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .plan-features li:last-child { border-bottom: none; }
+  .plan-features .icon-ok  { color: #fff; font-size: 16px; }
+  .plan-features .icon-bad { color: var(--text3); font-size: 16px; }
+  .plan-features .dim { color: var(--text3); }
+
+  .plan-premium {
+    background: var(--bg2);
+    position: relative; overflow: hidden;
+  }
+  .plan-premium::before {
+    content: 'ЛУЧШИЙ ВЫБОР';
+    position: absolute; top: 20px; right: -30px;
+    background: #fff; color: #000;
+    font-size: 9px; font-weight: 900; letter-spacing: 2px;
+    padding: 4px 40px;
+    transform: rotate(45deg);
+  }
+
+  .btn-block {
+    display: block; width: 100%; text-align: center;
+    padding: 14px;
+    font-size: 13px; font-weight: 800; letter-spacing: 1px;
+    text-transform: uppercase; text-decoration: none;
+    cursor: pointer; border: none;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .btn-block:hover { opacity: 0.8; transform: scale(1.01); }
+  .btn-block-white { background: #fff; color: #000; }
+  .btn-block-border { background: transparent; color: #fff; border: 1px solid var(--border2); margin-bottom: 8px; }
+  .btn-copy {
+    display: block; width: 100%; text-align: center;
+    padding: 10px;
+    font-size: 11px; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase;
+    background: transparent; color: var(--text3);
+    border: 1px solid var(--border); cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .btn-copy:hover { color: var(--text2); border-color: var(--border2); }
+  .btn-copy.copied { color: #fff; border-color: var(--border2); }
+
+  /* ── STEPS ── */
+  .steps {
+    margin-top: 60px;
+    display: grid; gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .step {
+    background: var(--bg);
+    padding: 32px 40px;
+    display: flex; align-items: flex-start; gap: 24px;
+    transition: background 0.3s;
+  }
+  .step:hover { background: var(--bg3); }
+  .step-num {
+    font-size: 48px; font-weight: 900; line-height: 1;
+    color: var(--border2);
+    flex-shrink: 0; width: 48px;
+    transition: color 0.3s;
+  }
+  .step:hover .step-num { color: #fff; }
+  .step-body h3 {
+    font-size: 16px; font-weight: 700; margin-bottom: 6px;
+    letter-spacing: -0.3px;
+  }
+  .step-body p { font-size: 14px; color: var(--text2); }
+
+  /* ── COMPARE TABLE ── */
+  .compare {
+    margin-top: 60px;
+    border: 1px solid var(--border);
+    background: var(--bg3);
+    overflow: hidden;
+  }
+  .compare-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+  .compare-row:last-child { border-bottom: none; }
+  .compare-row:hover:not(.compare-head) { background: var(--bg); }
+  .compare-cell {
+    padding: 16px 24px;
+    font-size: 13px;
+    display: flex; align-items: center;
+    border-right: 1px solid var(--border);
+  }
+  .compare-cell:last-child { border-right: none; justify-content: center; }
+  .compare-cell:nth-child(2) { justify-content: center; }
+  .compare-head { background: #111; }
+  .compare-head .compare-cell { font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--text3); }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative; z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 40px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px; color: var(--text3);
+  }
+  footer a { color: var(--text3); text-decoration: none; transition: color 0.2s; }
+  footer a:hover { color: var(--text2); }
+
+  /* ── FLOATING DIAMONDS ── */
+  .floating-diamonds {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .fd {
+    position: absolute;
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    background: rgba(255,255,255,0.03);
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp {
+    from { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    to   { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* ── PROGRESS BARS (COMPARE) ── */
+  .bar-wrap { width: 100%; height: 4px; background: var(--border); }
+  .bar-fill { height: 100%; background: #fff; width: 0; transition: width 1.2s ease; }
+
+  @media (max-width: 700px) {
+    nav { padding: 14px 20px; }
+    .plans { grid-template-columns: 1fr; }
+    .compare-row { grid-template-columns: 1.5fr 1fr 1fr; }
+    .compare-cell { padding: 12px 14px; font-size: 12px; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+    .step { flex-direction: column; gap: 12px; }
+  }
+</style>
 </head>
 <body>
-<div class="bg-dark"></div>
-<div class="noise-overlay"></div>
 
-<div class="container">
-    <header>
-        <div class="logo-area">
-            <span class="logo-icon">⚡</span>
-            <span class="logo-text">SLUT VPN</span>
-        </div>
-        <div class="header-links">
-            <a href="#">бесплатно</a>
-            <a href="https://vpnslut.duckdns.org">платный тариф</a>
-        </div>
-    </header>
+<!-- Floating diamonds background -->
+<div class="floating-diamonds" id="fdContainer"></div>
 
-    <section class="hero">
-        <div class="free-badge">🔓 free tier · обход белых списков</div>
-        <h1>Slut VPN Free<br>доступ для всех</h1>
-        <p class="subhead">Сервер с REALITY, маскировка под max.ru / yandex.ru. Работает там, где другие падают.</p>
-        <div class="btn-group">
-            <button class="btn-light" id="copyFreeSubBtn"><i class="far fa-copy"></i> Копировать подписку</button>
-            <button class="btn-dark" id="importHappBtn"><i class="fas fa-mobile-alt"></i> Импорт в Happ</button>
-        </div>
-    </section>
+<!-- Nav -->
+<nav>
+  <a class="logo" href="#">
+    <div class="diamond"><div class="diamond-inner"></div></div>
+    Slut<span style="color:#aaa">VPN</span>
+  </a>
+  <a class="btn-nav" href="https://vpnslut.duckdns.org" target="_blank" rel="noopener">Купить Premium</a>
+</nav>
 
-    <div class="features-grid">
-        <div class="card">
-            <i class="fas fa-mask"></i>
-            <h3>Белые списки не помеха</h3>
-            <p>Трафик выглядит как обычный визит на max.ru / vk.com. DPI не блокирует.</p>
-        </div>
-        <div class="card">
-            <i class="fas fa-bolt"></i>
-            <h3>Стабильный VLESS+REALITY</h3>
-            <p>Высокая скорость, низкая задержка. Проверенный протокол для обхода.</p>
-        </div>
-        <div class="card">
-            <i class="fas fa-wifi"></i>
-            <h3>Для Happ / Incy / NekoBox</h3>
-            <p>Подписка одной кнопкой: скопировал, вставил, подключился.</p>
-        </div>
-    </div>
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
 
-    <!-- Блок с бесплатной подпиской (ссылка JSON или TXT) -->
-    <div class="free-sub-box">
-        <i class="fas fa-gift" style="font-size: 2rem; opacity: 0.8;"></i>
-        <h3 style="margin: 0.8rem 0;">🎁 Бесплатная подписка</h3>
-        <p>Конфиг с обходом DPI и белых списков. Работает без регистрации.</p>
-        <div class="sub-url" id="freeUrlDisplay">https://skezzx997-web.github.io/slutsfree/</div>
-        <div style="display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; margin-top: 0.5rem;">
-            <button class="btn-dark" id="copyUrlBtn"><i class="far fa-copy"></i> скопировать ссылку</button>
-            <button class="btn-dark" id="happDeepLinkBtn"><i class="fas fa-plus-circle"></i> открыть в Happ</button>
-        </div>
-        <div class="badge-note">Подписка содержит VLESS+REALITY с маскировкой. Импортируйте через Happ / Incy / V2rayNG.</div>
-    </div>
+  <div class="badge reveal"><span class="badge-dot"></span>Серверы активны</div>
 
-    <footer>
-        <p>Slut VPN Free — независимый бесплатный узел. Платные тарифы с приоритетом и большим выбором серверов доступны на <a href="https://vpnslut.duckdns.org" target="_blank">vpnslut.duckdns.org</a></p>
-        <p style="margin-top: 6px;">⚡ Обход белых списков · REALITY · masquerade sni: max.ru / yandex.ru</p>
-    </footer>
+  <h1 class="reveal" style="transition-delay:0.1s">
+    SLUT<br><span class="outline">VPN</span>
+  </h1>
+  <p class="hero-sub reveal" style="transition-delay:0.2s">
+    Быстрый и надёжный VPN. Начни бесплатно — или получи максимум с Premium.
+  </p>
+
+  <div class="hero-cta reveal" style="transition-delay:0.3s">
+    <a href="happ://crypt5/neirn2sR5I61NGefuh96zn/agpr9jRm0vqWk/xxLO9oEdVKA/67xyGF3jbcBAZ+SQJdGtxxvuV9qhUsRS3Z30Q2pYDOOw/E8Bv/rSx+DF1vHjXXDjDoU85SN3/urnwjgYMJGlLh2VdxM488b8V1oEXsBoRn6vdRZb9n+0mLN0ld9+3WXklkGW/02AQjVfxPFWgfT23FEHQEFCNMvPt2rPnDPjyR9bNx3RRCZc8P6XcDDCeXP9XL8Wq5x11de8Ku3hy8oink7FB74zwixs3dR7Q4btBvn3j453RyP2DBotSU/15oEs+uZh3UNXo2bA1i74Qs+ABPYUYx7DJtd+7MYK5blQt9Dt/weh8GlOh1kwiZR7khFNFAKyrnq8DVmTHFDTMCp37AMrRY2omqCwy8HyKRat3FgRatLy/oyZk0MEGlTazbqtwO1vpzimCB58+RKhbyi6Z+oB5mh27EEXHe83eMix47ijabE+LDz8qZyOSmAEYuuFWWxVN7aBX+9JKp1lXH/qf3lQeZ4p0fcQxvcZP2Ykn+GzhrKLfB7ZectDT3CdN828Oht9Vf26nv87xnZ8VpYMqpu5XaQOORLm3hf9fLMrIvD8eUN/S3ijVUeOvsVufzr7iGJx5QwHHe7rrWKSAUvfljbASgeOtRA+6oY6J7PeaIyRft2WXm1ACS0gwri6uehF7C+lBmT5+i44+v3jIloEX94yV0Xi68C38YhsX78MCuqjXbWQxVMZZYWQHCMllna+kuSMeamtDk5Un1HVyCHtbpYgqg4utYbvQXG8Dl4QuZx=jCMvft"
+       class="btn-primary">Подключить бесплатно</a>
+    <a href="https://vpnslut.duckdns.org" target="_blank" rel="noopener" class="btn-outline">Перейти к Premium →</a>
+  </div>
+</section>
+
+<!-- Ticker -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span><em>SLUTVPN</em> — БЕСПЛАТНО</span>
+    <span>◆ АНОНИМНОСТЬ</span>
+    <span>◆ СКОРОСТЬ</span>
+    <span>◆ ЗАЩИТА</span>
+    <span>◆ <em>PREMIUM</em> — МАКСИМУМ</span>
+    <span>◆ СЕРВЕРЫ ОНЛАЙН</span>
+    <span>◆ <em>SLUTVPN</em> — БЕСПЛАТНО</span>
+    <span>◆ АНОНИМНОСТЬ</span>
+    <span>◆ СКОРОСТЬ</span>
+    <span>◆ ЗАЩИТА</span>
+    <span>◆ <em>PREMIUM</em> — МАКСИМУМ</span>
+    <span>◆ СЕРВЕРЫ ОНЛАЙН</span>
+  </div>
 </div>
 
+<!-- Plans -->
+<section>
+  <div class="section-inner">
+    <p class="section-label reveal">Тарифы</p>
+    <h2 class="reveal" style="transition-delay:0.1s">Выбери <span class="outline">план</span></h2>
+
+    <div class="plans">
+
+      <!-- Free -->
+      <div class="plan reveal-left" style="transition-delay:0.15s">
+        <p class="plan-label">Бесплатный</p>
+        <div class="plan-price">0 ₽</div>
+        <p class="plan-note">навсегда бесплатно</p>
+        <ul class="plan-features">
+          <li><span class="icon-ok">◆</span> Базовая защита</li>
+          <li><span class="icon-ok">◆</span> 1 устройство</li>
+          <li><span class="icon-bad dim">✕</span> <span class="dim">Низкая скорость</span></li>
+          <li><span class="icon-bad dim">✕</span> <span class="dim">Реклама в приложении</span></li>
+          <li><span class="icon-bad dim">✕</span> <span class="dim">Нет поддержки</span></li>
+          <li><span class="icon-bad dim">✕</span> <span class="dim">Ограниченный трафик</span></li>
+        </ul>
+        <a id="happBtn" href="happ://crypt5/neirn2sR5I61NGefuh96zn/agpr9jRm0vqWk/xxLO9oEdVKA/67xyGF3jbcBAZ+SQJdGtxxvuV9qhUsRS3Z30Q2pYDOOw/E8Bv/rSx+DF1vHjXXDjDoU85SN3/urnwjgYMJGlLh2VdxM488b8V1oEXsBoRn6vdRZb9n+0mLN0ld9+3WXklkGW/02AQjVfxPFWgfT23FEHQEFCNMvPt2rPnDPjyR9bNx3RRCZc8P6XcDDCeXP9XL8Wq5x11de8Ku3hy8oink7FB74zwixs3dR7Q4btBvn3j453RyP2DBotSU/15oEs+uZh3UNXo2bA1i74Qs+ABPYUYx7DJtd+7MYK5blQt9Dt/weh8GlOh1kwiZR7khFNFAKyrnq8DVmTHFDTMCp37AMrRY2omqCwy8HyKRat3FgRatLy/oyZk0MEGlTazbqtwO1vpzimCB58+RKhbyi6Z+oB5mh27EEXHe83eMix47ijabE+LDz8qZyOSmAEYuuFWWxVN7aBX+9JKp1lXH/qf3lQeZ4p0fcQxvcZP2Ykn+GzhrKLfB7ZectDT3CdN828Oht9Vf26nv87xnZ8VpYMqpu5XaQOORLm3hf9fLMrIvD8eUN/S3ijVUeOvsVufzr7iGJx5QwHHe7rrWKSAUvfljbASgeOtRA+6oY6J7PeaIyRft2WXm1ACS0gwri6uehF7C+lBmT5+i44+v3jIloEX94yV0Xi68C38YhsX78MCuqjXbWQxVMZZYWQHCMllna+kuSMeamtDk5Un1HVyCHtbpYgqg4utYbvQXG8Dl4QuZx=jCMvft"
+           class="btn-block btn-block-border">◆ Подключить в happ</a>
+        <button class="btn-copy" id="copyBtn" onclick="copyLink()">Скопировать ссылку</button>
+      </div>
+
+      <!-- Premium -->
+      <div class="plan plan-premium reveal-right" style="transition-delay:0.15s">
+        <p class="plan-label">Premium</p>
+        <div class="plan-price">Платно</div>
+        <p class="plan-note">полный доступ</p>
+        <ul class="plan-features">
+          <li><span class="icon-ok">◆</span> Максимальная скорость</li>
+          <li><span class="icon-ok">◆</span> До 5 устройств</li>
+          <li><span class="icon-ok">◆</span> Без рекламы</li>
+          <li><span class="icon-ok">◆</span> Поддержка 24/7</li>
+          <li><span class="icon-ok">◆</span> Безлимитный трафик</li>
+          <li><span class="icon-ok">◆</span> Личный кабинет</li>
+        </ul>
+        <a href="https://vpnslut.duckdns.org" target="_blank" rel="noopener"
+           class="btn-block btn-block-white">Перейти к Premium →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- How to use -->
+<section style="border-top:1px solid var(--border);">
+  <div class="section-inner">
+    <p class="section-label reveal">Инструкция</p>
+    <h2 class="reveal" style="transition-delay:0.1s">Как <span class="outline">подключить</span></h2>
+
+    <div class="steps">
+      <div class="step reveal" style="transition-delay:0.1s">
+        <div class="step-num">01</div>
+        <div class="step-body">
+          <h3>Скачай happ</h3>
+          <p>Установи приложение happ на свой телефон или компьютер. Это бесплатно.</p>
+        </div>
+      </div>
+      <div class="step reveal" style="transition-delay:0.2s">
+        <div class="step-num">02</div>
+        <div class="step-body">
+          <h3>Нажми «Подключить в happ»</h3>
+          <p>Кнопка выше откроет ссылку и happ автоматически импортирует подписку. Ничего вставлять не нужно.</p>
+        </div>
+      </div>
+      <div class="step reveal" style="transition-delay:0.3s">
+        <div class="step-num">03</div>
+        <div class="step-body">
+          <h3>Или скопируй ссылку</h3>
+          <p>Если авто-импорт не сработал — скопируй ссылку и вставь её в happ через раздел «Добавить профиль».</p>
+        </div>
+      </div>
+      <div class="step reveal" style="transition-delay:0.4s">
+        <div class="step-num">04</div>
+        <div class="step-body">
+          <h3>Подключись и пользуйся</h3>
+          <p>Нажми «Подключиться» в happ — VPN активен. Готово.</p>
+        </div>
+      </div>
+    </div>
+
+    <p style="margin-top:20px;font-size:11px;color:var(--text3);">
+      ◆ Ссылка работает только в приложении happ. В обычном браузере она не откроется.
+    </p>
+  </div>
+</section>
+
+<!-- Compare -->
+<section style="border-top:1px solid var(--border);">
+  <div class="section-inner">
+    <p class="section-label reveal">Сравнение</p>
+    <h2 class="reveal" style="transition-delay:0.1s">Бесплатно <span class="outline">vs Premium</span></h2>
+
+    <div class="compare reveal" style="transition-delay:0.15s">
+      <div class="compare-row compare-head">
+        <div class="compare-cell">Функция</div>
+        <div class="compare-cell">Бесплатно</div>
+        <div class="compare-cell">Premium</div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell">
+          Скорость
+          <div class="bar-wrap" style="margin-top:6px;width:80%;"><div class="bar-fill" data-w="20"></div></div>
+        </div>
+        <div class="compare-cell" style="color:var(--text3);">Низкая</div>
+        <div class="compare-cell">Макс</div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell">
+          Устройства
+          <div class="bar-wrap" style="margin-top:6px;width:80%;"><div class="bar-fill" data-w="20"></div></div>
+        </div>
+        <div class="compare-cell" style="color:var(--text3);">1</div>
+        <div class="compare-cell">5</div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell">
+          Трафик
+          <div class="bar-wrap" style="margin-top:6px;width:80%;"><div class="bar-fill" data-w="10"></div></div>
+        </div>
+        <div class="compare-cell" style="color:var(--text3);">Лимит</div>
+        <div class="compare-cell">∞ Безлимит</div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell">
+          Реклама
+          <div class="bar-wrap" style="margin-top:6px;width:80%;"><div class="bar-fill" data-w="0"></div></div>
+        </div>
+        <div class="compare-cell" style="color:var(--text3);">Есть</div>
+        <div class="compare-cell">◆ Нет</div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell">
+          Поддержка
+          <div class="bar-wrap" style="margin-top:6px;width:80%;"><div class="bar-fill" data-w="0"></div></div>
+        </div>
+        <div class="compare-cell" style="color:var(--text3);">✕</div>
+        <div class="compare-cell">◆ 24/7</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Banner -->
+<section style="border-top:1px solid var(--border);">
+  <div class="section-inner" style="text-align:center;padding-top:80px;padding-bottom:80px;">
+    <h2 class="reveal">Готов к <span class="outline">максимуму?</span></h2>
+    <p class="reveal" style="color:var(--text2);margin:20px auto 40px;max-width:400px;font-size:16px;transition-delay:0.1s">
+      Переходи на Premium — никаких ограничений, никакой рекламы.
+    </p>
+    <a href="https://vpnslut.duckdns.org" target="_blank" rel="noopener"
+       class="btn-primary reveal" style="display:inline-block;transition-delay:0.2s">
+      Открыть vpnslut.duckdns.org →
+    </a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <span>© 2024 SlutVPN</span>
+  <a href="https://vpnslut.duckdns.org" target="_blank" rel="noopener">vpnslut.duckdns.org</a>
+</footer>
+
 <script>
-    // Бесплатный URL подписки (твой GitHub pages или другой хостинг)
-    const FREE_SUB_URL = "https://skezzx997-web.github.io/slutsfree/";
-    
-    // Основные кнопки
-    const copyFreeSubBtn = document.getElementById('copyFreeSubBtn');
-    const importHappBtn = document.getElementById('importHappBtn');
-    const copyUrlBtn = document.getElementById('copyUrlBtn');
-    const happDeepLinkBtn = document.getElementById('happDeepLinkBtn');
-    
-    // Функция копирования
-    function copyToClipboard(text, successMsg) {
-        navigator.clipboard.writeText(text).then(() => {
-            alert(successMsg || "✅ Ссылка скопирована. Импортируйте в приложение Happ/Incy.");
-        }).catch(() => {
-            alert("❌ Ошибка копирования, скопируйте ссылку вручную: " + text);
-        });
+const FREE_LINK = "happ://crypt5/neirn2sR5I61NGefuh96zn/agpr9jRm0vqWk/xxLO9oEdVKA/67xyGF3jbcBAZ+SQJdGtxxvuV9qhUsRS3Z30Q2pYDOOw/E8Bv/rSx+DF1vHjXXDjDoU85SN3/urnwjgYMJGlLh2VdxM488b8V1oEXsBoRn6vdRZb9n+0mLN0ld9+3WXklkGW/02AQjVfxPFWgfT23FEHQEFCNMvPt2rPnDPjyR9bNx3RRCZc8P6XcDDCeXP9XL8Wq5x11de8Ku3hy8oink7FB74zwixs3dR7Q4btBvn3j453RyP2DBotSU/15oEs+uZh3UNXo2bA1i74Qs+ABPYUYx7DJtd+7MYK5blQt9Dt/weh8GlOh1kwiZR7khFNFAKyrnq8DVmTHFDTMCp37AMrRY2omqCwy8HyKRat3FgRatLy/oyZk0MEGlTazbqtwO1vpzimCB58+RKhbyi6Z+oB5mh27EEXHe83eMix47ijabE+LDz8qZyOSmAEYuuFWWxVN7aBX+9JKp1lXH/qf3lQeZ4p0fcQxvcZP2Ykn+GzhrKLfB7ZectDT3CdN828Oht9Vf26nv87xnZ8VpYMqpu5XaQOORLm3hf9fLMrIvD8eUN/S3ijVUeOvsVufzr7iGJx5QwHHe7rrWKSAUvfljbASgeOtRA+6oY6J7PeaIyRft2WXm1ACS0gwri6uehF7C+lBmT5+i44+v3jIloEX94yV0Xi68C38YhsX78MCuqjXbWQxVMZZYWQHCMllna+kuSMeamtDk5Un1HVyCHtbpYgqg4utYbvQXG8Dl4QuZx=jCMvft";
+
+function copyLink() {
+  navigator.clipboard.writeText(FREE_LINK).then(() => {
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = '✓ Скопировано!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = 'Скопировать ссылку';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+
+/* ── Scroll reveal ── */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      // Animate bars if inside compare
+      e.target.querySelectorAll('.bar-fill[data-w]').forEach(bar => {
+        setTimeout(() => { bar.style.width = bar.dataset.w + '%'; }, 200);
+      });
     }
-    
-    // Кнопки копирования
-    if(copyFreeSubBtn) {
-        copyFreeSubBtn.addEventListener('click', () => copyToClipboard(FREE_SUB_URL, "✅ Бесплатная подписка скопирована!\nДобавьте ссылку в Happ или Incy."));
-    }
-    if(copyUrlBtn) {
-        copyUrlBtn.addEventListener('click', () => copyToClipboard(FREE_SUB_URL, "Ссылка на подписку скопирована."));
-    }
-    
-    // Happ deep link (happ://import?url=...)
-    function openInHapp() {
-        const encoded = encodeURIComponent(FREE_SUB_URL);
-        const happUrl = `happ://import?url=${encoded}`;
-        window.location.href = happUrl;
-        setTimeout(() => {
-            alert("Если Happ не открылся — установите приложение Happ (iOS/Android) и импортируйте ссылку вручную.");
-        }, 800);
-    }
-    
-    if(importHappBtn) importHappBtn.addEventListener('click', openInHapp);
-    if(happDeepLinkBtn) happDeepLinkBtn.addEventListener('click', openInHapp);
-    
-    // Дополнительная защита: на случай прямого открытия JSON — страница без бота, только free информация
-    console.log("Slut VPN Free — обход белых списков, реальность, sni max.ru");
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+  observer.observe(el);
+});
+
+// Also observe compare rows for bar animations
+document.querySelectorAll('.compare-row').forEach(row => observer.observe(row));
+
+/* ── Floating diamonds ── */
+const container = document.getElementById('fdContainer');
+const sizes = [20, 30, 50, 70, 40, 25, 60];
+for (let i = 0; i < 12; i++) {
+  const d = document.createElement('div');
+  d.className = 'fd';
+  const size = sizes[i % sizes.length];
+  d.style.width = size + 'px';
+  d.style.height = size + 'px';
+  d.style.left = (Math.random() * 100) + '%';
+  d.style.animationDuration = (15 + Math.random() * 20) + 's';
+  d.style.animationDelay = (-Math.random() * 20) + 's';
+  container.appendChild(d);
+}
+
+/* ── Nav scroll style ── */
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  if (window.scrollY > 50) {
+    nav.style.background = 'rgba(0,0,0,0.95)';
+  } else {
+    nav.style.background = 'rgba(0,0,0,0.8)';
+  }
+});
 </script>
 </body>
 </html>
